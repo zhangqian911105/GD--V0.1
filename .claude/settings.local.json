@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/GD/GD32C2x1/Include/*.h' C:/Users/zhangqian/Desktop/GD/Firmware/CMSIS/GD/GD32C2x1/Include/)",
+      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/GD32C2x1_standard_peripheral/Include/*.h' C:/Users/zhangqian/Desktop/GD/Firmware/GD32C2x1_standard_peripheral/Include/)",
+      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/GD32C2x1_standard_peripheral/Source/*.c' C:/Users/zhangqian/Desktop/GD/Firmware/GD32C2x1_standard_peripheral/Source/)",
+      "Bash(find /c/Keil* -name \"UV4.exe\")",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(ls \"/c/Keil\"*)",
+      "Bash(\"/c/Keil_v5/UV4/UV4.exe\" -b Project.uvprojx -j0 -o build.log)",
+      "Bash(echo \"EXIT_CODE=$?\")",
+      "Bash(pdftotext -layout \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
+      "Bash(pdftotext \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
+      "Bash(pdftotext -raw \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
+      "Bash(pdftotext *)",
+      "WebSearch",
+      "WebFetch(domain:www.gd32mcu.com)"
+    ]
+  }
+}

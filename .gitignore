@@ -1,0 +1,47 @@
+# Keil MDK-ARM output
+Project/output/
+Project/list/
+
+# Keil project temporary files
+*.uvguix.*
+*.scvd
+*.dbgconf
+JLinkLog.txt
+JLink/
+EventRecorderStub.scvd
+
+# Object and dependency files
+*.o
+*.d
+*.crf
+*.htm
+*.dep
+*.axf
+*.hex
+*.bin
+*.map
+*.lnp
+*.sct
+*.iex
+*.i
+
+# Pack installer
+Package/
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Archives
+*.7z
+*.zip
+*.rar
