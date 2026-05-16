@@ -1,21 +1,27 @@
 {
   "permissions": {
     "allow": [
-      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/GD/GD32C2x1/Include/*.h' C:/Users/zhangqian/Desktop/GD/Firmware/CMSIS/GD/GD32C2x1/Include/)",
-      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/GD32C2x1_standard_peripheral/Include/*.h' C:/Users/zhangqian/Desktop/GD/Firmware/GD32C2x1_standard_peripheral/Include/)",
-      "Bash(cp 'C:/Users/zhangqian/Desktop/GD/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/GD32C2x1_standard_peripheral/Source/*.c' C:/Users/zhangqian/Desktop/GD/Firmware/GD32C2x1_standard_peripheral/Source/)",
-      "Bash(find /c/Keil* -name \"UV4.exe\")",
-      "Read(//c/Program Files/**)",
-      "Read(//c/Program Files \\(x86\\)/**)",
-      "Bash(ls \"/c/Keil\"*)",
-      "Bash(\"/c/Keil_v5/UV4/UV4.exe\" -b Project.uvprojx -j0 -o build.log)",
-      "Bash(echo \"EXIT_CODE=$?\")",
-      "Bash(pdftotext -layout \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
-      "Bash(pdftotext \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
-      "Bash(pdftotext -raw \"C:/Users/zhangqian/Desktop/GD/Ref/QMA6101T/13-52-20 QMA6100P Datasheet Rev F.pdf\" -)",
-      "Bash(pdftotext *)",
-      "WebSearch",
-      "WebFetch(domain:www.gd32mcu.com)"
+      "Bash(git -C \"c:/Users/zhangqian/Desktop/GD 1\" status --short)",
+      "Bash(git checkout *)",
+      "Bash(cp \"c:/Users/zhangqian/Desktop/GD 1/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/core_cm23.h\" \"c:/Users/zhangqian/Desktop/GD 1/Firmware/CMSIS/\")",
+      "Bash(cp \"c:/Users/zhangqian/Desktop/GD 1/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/cmsis_compiler.h\" \"c:/Users/zhangqian/Desktop/GD 1/Firmware/CMSIS/\")",
+      "Bash(cp \"c:/Users/zhangqian/Desktop/GD 1/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/cmsis_version.h\" \"c:/Users/zhangqian/Desktop/GD 1/Firmware/CMSIS/\")",
+      "Bash(cp \"c:/Users/zhangqian/Desktop/GD 1/Ref/GD32C2x1_Firmware_Library_V1.3.0/extracted/GD32C2x1_Firmware_Library_V1.3.0/Firmware/CMSIS/cmsis_gcc.h\" \"c:/Users/zhangqian/Desktop/GD 1/Firmware/CMSIS/\")",
+      "Bash(mkdir -p \"c:/Users/zhangqian/Desktop/GD 1/User\")",
+      "Bash(mkdir -p \"c:/Users/zhangqian/Desktop/GD 1/Keil_project/output\")",
+      "Bash(mkdir -p \"c:/Users/zhangqian/Desktop/GD 1/Keil_project/list\")",
+      "Bash(xargs grep -l \"TIMER13\\\\|TIMER15\")",
+      "Bash(\"C:/Keil_v5/UV4/UV4.exe\" -b \"Project.uvprojx\" -j0 -o build_log.txt)",
+      "Bash(cat build_log.txt)",
+      "Bash(\"C:/Keil_v5/UV4/UV4.exe\" -r Project.uvprojx -j0 -o build_output.txt)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Bash(curl -sI https://github.com)",
+      "Bash(curl *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)"
     ]
   }
 }

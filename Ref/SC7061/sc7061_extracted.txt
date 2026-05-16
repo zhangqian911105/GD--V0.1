@@ -1,0 +1,5130 @@
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+800mA Linear Charger for Single-Cell Li-ion Battery with Power Path Management
+
+1 Descriptions
+The SC7061 is a highly integrated, single-cell, Li-ion/Lipolymer battery charger with system power path management and I2C interface for space-limited portable applications. The SC7061 takes input power from either an AC adapter or a USB port to supply the system load and charge the battery simultaneously. The SC7061 provide the charge management functions including trickle charge, constant current charge, constant voltage charge, charge termination and auto-recharge.
+The power path management function ensures continuous power to the system by automatically selecting the input, battery, or both to power the system. This function features a low dropout regulator from the input to the system and a 70m switch from the battery to the system. Power path management separates the charging current from the system load, which allows for proper charge termination and keeps the battery in full-charge mode.
+The SC7061 provides a system short-circuit protection (SCP) function by limiting the current from the input to the system and the battery to the system. This feature is especially critical for preventing the Li-ion battery from being damaged due to an excessively high current. An on-chip battery under-voltage lockout (UVLO) cuts off the path between the battery and the system if the battery voltage drops below a programmable battery UVLO threshold. This prevents the Liion battery from being over-discharged. An integrated I2C control interface allows the SC7061 to program the charging parameters, such as input current limit, input minimum voltage regulation, charging current, battery regulation voltage, safety timer, and battery UVLO.
+3 Applications
+ Wearable Devices
+ Fitness Accessories
+ Smart Handheld Devices
+ Smart Watches
+
+2 Features
+ Vin Over-Voltage Protection  Integrated Direct Charge Mode  Integrated Linear Charger for Single-Cell Li-
+Lon/Polymer Batteries with I2C and Power Path Management, no external blocking diode required  ±0.5% accuracy for VBAT Target Voltage.  Charging Management: Trickle Charge/Constant Current Charge/Constant Voltage Charge/Charge Termination/Auto Recharge  I2C Interface for Charging Parameters Setting and Status Reporting  Program JEITA for Battery Protection  PCB Over-Temperature Protection  Input Under Voltage and Over Voltage Protection  System Short Protection and Reset Function  Battery Under Voltage and Over Discharge Protection  Battery Disconnection Function(Shipping Mode)  Thermal Regulation and Thermal Shutdown  WCSP-9 1.635mm x 1.635mm
+
+4 Device Information
+
+ORDER NUMBER SC7061CFFR
+
+PACKAGE WCSP-9
+
+BODY SIZE 1.635mmx1.635mm
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 1
+
+SOUTHCHIP SEMICONDUCTOR 5 Typical Application Circuit
+
+SC7061 DATASHEET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 2
+
+SOUTHCHIP SEMICONDUCTOR 6 Terminal Configuration and Functions
+TOP VIEW
+
+SC7061 DATASHEET
+
+TERMINAL(WCSP-9)
+
+NUMBER
+
+NAME
+
+A1
+
+IN
+
+A2
+
+SYS
+
+A3
+
+BATT
+
+B1
+
+NTC
+
+B2
+
+/INT
+
+B3
+
+VDD
+
+C1
+
+SDA
+
+C2
+
+SCL
+
+C3
+
+GND
+
+I/O
+
+DESCRIPTION
+
+I
+
+Power supply pin. Place a ceramic capacitor from IN to GND as close to the IC as possible.
+
+O
+
+System power supply pin. Place a ceramic capacitor from SYS to GND as close to the IC as possible.
+
+I/O
+
+Battery pin. Place a ceramic capacitor from BATT to GND as close to the IC as possible.
+
+I
+
+Connect to the Negative Temperature Coefficient (NTC) thermistor inside the battery cells to sense the battery cells temperature for protection.
+
+The IC sends a logic low pulse at /INT pin to inform the host if an interrupt event happens. /INT
+
+O
+
+is also used to exit shipping mode or reset the SYS. Pull /INT from High to Low for 2s, the IC exit shipping mode by turns on the BATFET; Pull /INT from High to Low for 16s, the IC reset the
+
+SYS by turns off and turns on the BATFET again automatically after 4s.
+
+I
+
+Internal control power supply pin. Connect a 1uF ceramic capacitor from VDD to GND. No external load is allowed.
+
+I/O
+
+I2C interface data. Connect SDA to the logic rail through a pull up resistor (typical 10 k).
+
+I
+
+I2C interface clock. Connect SCL to the logic rail through a pull up resistor (typical 10 k).
+
+I/O
+
+Power ground.
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 3
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+7 Specifications
+
+7.1 Absolute Maximum Ratings
+
+over operating free-air temperature range (unless otherwise noted) (1)
+
+MIN
+
+MAX
+
+Unit
+
+Voltage range at terminals(2)
+
+IN VSYS, /INT, SCL, SDA, BATT, NTC, VDD
+
+-6
+
+26
+
+V
+
+-0.3
+
+6
+
+V
+
+TJ
+
+Operating junction temperature range
+
+-40
+
+150
+
+°C
+
+Tstg
+
+Storage temperature range
+
+-55
+
+150
+
+°C
+
+(1) Stresses beyond those listed under absolute maximum ratings may cause permanent damage to the device. These are stress ratings only, and functional operation of the device at these or any other conditions beyond those indicated under recommended operating conditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+(2) All voltage values are with respect to network ground terminal.
+
+7.2 Handling Ratings
+
+PARAMETER
+
+DEFINITION
+
+MIN
+
+MAX
+
+UNIT
+
+ESD(1)
+
+Human body model (HBM) ESD stress voltage(2) All pins Charged device model (CDM) ESD stress voltage(3)
+
+-2
+
++2
+
+kV
+
+-500
+
+500
+
+V
+
+(1) Electrostatic discharge (ESD) to measure device sensitivity and immunity to damage caused by assembly line electrostatic discharges into the device.
+(2) Level listed above is the passing level per ANSI, ESDA, and JEDEC JS-001. JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(3) Level listed above is the passing level per EIA-JEDEC JESD22-C101. JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+7.3 Thermal Information
+
+(4) THERMAL RESISTANCE(1)
+
+JA
+
+Junction to ambient thermal resistance
+
+JC
+
+Junction to case resistance
+
+Measured on JESD51-7, 4-layer PCB.
+
+WLCSP-9(1.635x1.635) 78 11
+
+Unit °C/W °C/W
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 4
+
+SOUTHCHIP SEMICONDUCTOR 7.4 Recommended Operating Conditions
+
+VIN IIN IBAT IBAT_DISCHG VSYS_REG VBAT_REG TA TJ
+
+Input voltage range Input current limit BAT charging current BAT discharge current VSYS regulation voltage VBAT regulation voltage Operating ambient temperature Operating junction temperature
+
+SC7061 DATASHEET
+
+MIN
+
+TYP MAX
+
+5
+
+100
+
+1000
+
+4
+
+800
+
+400
+
+3200
+
+4.2
+
+4.95
+
+3.6
+
+4.6
+
+-40
+
+85
+
+-40
+
+125
+
+UNIT V mA mA mA V V C C
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 5
+
+SOUTHCHIP SEMICONDUCTOR
+
+7.5 Electrical Characteristics
+TA= 25°C and VIN = 5V, VBAT = 3.5V unless otherwise noted.
+
+PARAMETER
+
+SUPPLY VOLTAGE and Battery Protection
+
+VIN
+
+Operating input voltage
+
+VIN_UVLO
+
+VIN under-voltage lockout threshold
+
+VIN_OVP
+
+VIN over-voltage protection threshold
+
+VSLEEP VBAT
+
+VIN-VBAT threshold BAT input voltage
+
+VBAT_UVLO
+
+Battery discharge under-voltage lockout threshold
+
+VBAT_OVP
+
+Battery voltage higher than VBAT_REG protection
+
+IQ_IN
+
+Input quiescent current
+
+IQ_BAT
+
+Battery quiescent current
+
+Power Path Management
+
+TEST CONDITIONS
+Falling edge Hysteresis Rising edge Hysteresis Rising edge Hysteresis
+BAT voltage falling , 2.4V BAT voltage falling , 2.76V BAT voltage falling , 3.03V VBAT_UVLO =2.76V, Hysteresis Rising edge Hysteresis VIN=5V,EN_HIZ=0,/CEB=0, charge enable, ICHG=0A, ISYS=0A  charge done VIN=5V,EN_HIZ=0, /CEB=0, charge disable, ICHG=0A, ISYS=0A VIN=5V,EN_HIZ=1,/CEB=1,VBAT=3.7 V VIN=5V, /CEB=0, ISYS=0A, charge done, VBAT=4.35V VIN=GND,/CEB=1,ISYS=0A,VBAT=4.3 5V,disable NTC, BATOCP, /INT, Watch Dog VIN=GND,/CEB=1,ISYS=0A,VBAT=4.3 5V,disable PCB_OTP and NTC, disable watchdog VIN=GND,/CEB=1,ISYS=0A,VBAT=4.3 5V,enable PCB_OTP(5% current duty), disable watchdog VIN=GND,/CEB=1,ISYS=0A,VBAT=4. 35V,enable PCB_OTP(5% current duty), enable watchdog VBAT=4.5V,VIN=VSYS=GND,EN_SHI PPING_MODE=1,shipping mode
+
+MIN 3(1) 2.5 5.85
+80
+2.3 2.66 2.93
+
+SC7061 DATASHEET
+
+TYP
+
+MAX
+
+UNIT
+
+5
+
+5.5
+
+V
+
+2.6
+
+2.7
+
+V
+
+200
+
+mV
+
+6
+
+6.15
+
+V
+
+350
+
+mV
+
+130
+
+170
+
+mV
+
+90
+
+mV
+
+4.6
+
+V
+
+2.4
+
+2.5
+
+V
+
+2.76
+
+2.86
+
+V
+
+3.03
+
+3.13
+
+V
+
+175
+
+mV
+
+130
+
+mV
+
+60
+
+mV
+
+600
+
+A
+
+430
+
+A
+
+170
+
+A
+
+12
+
+23
+
+A
+
+3
+
+4
+
+A
+
+6.1
+
+8
+
+A
+
+17
+
+20
+
+A
+
+17
+
+20
+
+A
+
+201
+
+500
+
+nA
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 6
+
+SOUTHCHIP SEMICONDUCTOR
+
+VSYS_REG
+IIN_LIM VIN_DPM RDSON_Q1
+
+System regulated output voltage
+Input current limit Input minimum regulation voltage RDSON resistance of VIN to VSYS
+
+VIN=5V, RSYS=100, ICHG=0A, VSYS_REG=4.2V VIN=5V, RSYS=100, ICHG=0A, VSYS_REG=4.6V VIN=5V, RSYS=100, ICHG=0A, VSYS_REG=4.8V IIN_LIM=100mA IIN_LIM=280mA IIN_LIM=640mA IIN_LIM=1000mA VIN_REG=3.88V VIN_REG=4.6V VIN_REG=5.08V
+VIN=4.5V, ISYS=100 mA
+
+RDSON_Q2
+
+RDSON resistance of VSYS to VBAT
+
+IBAT_DISCHG
+
+Battery discharge current limit
+
+VFWD
+
+Q2 forward voltage in supplement mode
+
+Battery Charger Management
+
+VBAT_REG
+
+Battery regulation charge voltage
+
+ICC
+
+Constant charge current
+
+ITC
+
+Trickle change current
+
+ITERM
+
+Charge termination current
+
+VIN<2V, VBAT=3.5V, ISYS=100 mA IBAT_DISCHG=400 mA IBAT_DISCHG=2000mA
+50mA discharge current
+VBAT_REG=3.6V VBAT_REG=4.2V VBAT_REG=4.3V VBAT_REG=4.5V ICC=4mA ICC=112mA ICC=200mA ICC=400mA ICC=800mA ITC=1mA ITC=3mA ITC=9mA ITC=19mA ITC=31mA ITERM=1mA ITERM=3mA ITERM=9mA ITERM=19mA
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 7
+
+SC7061 DATASHEET
+
+4.116
+
+4.2
+
+4.284
+
+V
+
+4.508
+
+4.6
+
+4.692
+
+V
+
+4.704 64 228 564 892
+3.686 4.462 4.92
+420
+
+4.8
+80 252 600 940 3.88 4.6 5.08 160
+70 490 2400
+30
+
+4.896
+
+V
+
+100
+
+mA
+
+280
+
+mA
+
+640
+
+mA
+
+1000
+
+mA
+
+4.074
+
+V
+
+4.738
+
+V
+
+5.24
+
+V
+
+m
+
+m
+
+585
+
+mA
+
+mA
+
+mV
+
+3.582
+
+3.6
+
+4.179
+
+4.2
+
+4.278
+
+4.3
+
+4.477
+
+4.5
+
+2
+
+4
+
+102
+
+112
+
+190
+
+200
+
+380
+
+400
+
+760
+
+800
+
+0.9
+
+1
+
+2.7
+
+3
+
+8.1
+
+9
+
+17.5
+
+19
+
+28.5
+
+31
+
+1
+
+2.3
+
+3
+
+8.1
+
+9
+
+17.1
+
+19
+
+3.618
+
+V
+
+4.221
+
+V
+
+4.321
+
+V
+
+4.522
+
+V
+
+6
+
+mA
+
+122
+
+mA
+
+210
+
+mA
+
+420
+
+mA
+
+840
+
+mA
+
+1.1
+
+mA
+
+3.3
+
+mA
+
+9.9
+
+mA
+
+20.5
+
+mA
+
+33.5
+
+mA
+
+2
+
+mA
+
+3.7
+
+mA
+
+9.9
+
+mA
+
+20.9
+
+mA
+
+SOUTHCHIP SEMICONDUCTOR
+
+TTERM_DGL
+
+Termination deglitch time
+
+VBAT_TC
+
+Trickle charge to constant current charge threshold
+
+VRECH
+
+Battery auto-recharge voltage
+
+TRECH_DGL
+
+Battery auto-recharge deglitch time
+
+Shipping Mode
+
+TSMEN_DEL
+
+Enter shipping mode delay time
+
+TSMEX_DEL
+
+Exit shipping mode delay time by /INT
+
+TSMEX_DEL
+
+Exit shipping mode delay VIN plug in
+
+Auto-Reset Mode
+
+TRST_DEL
+
+Reset by /INT pulled low
+
+TRST_DUR
+
+BATFET off time
+
+Thermal Protection
+
+TJ_SD
+
+Thermal shutdown temperature Thermal shutdown hysteresis
+
+TJ_REG
+
+Thermal regulation temperature
+
+INTC
+
+NTC output current
+
+NTC VT1 temperature threshold
+
+VT1
+
+(0-103AT)
+
+NTC VT2 temperature threshold (5-103AT)
+
+NTC VT2 temperature threshold
+(10-103AT) VT2
+NTC VT2 temperature threshold
+(15-103AT)
+
+NTC VT2 temperature threshold (20-103AT)
+
+VT3
+
+NTC VT3 temperature threshold
+
+ITERM=31mA
+VBAT rising, VBAT_TC=3.4V VBAT rising, VBAT_TC=3.2V VBAT rising, VBAT_TC=3V VBAT rising, VBAT_TC=2.8V Hysteresis VRECH=100mV VRECH=200mV
+/INT is pulled low VIN plug in
+6s 16s 2s 4s
+Rising Hysteresis(Falling) Rising Hysteresis(Falling) Rising Hysteresis(Falling) Rising Hysteresis(Falling) Rising Hysteresis(Falling) Falling Hysteresis(Rising)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 8
+
+SC7061 DATASHEET
+
+27.9
+
+31
+
+3.2
+
+3.3
+
+3.4
+
+3.1
+
+3.2
+
+2.9
+
+3
+
+2.7
+
+2.8
+
+90
+
+60
+
+110
+
+160
+
+260
+
+200
+
+34.1
+
+mA
+
+s
+
+3.5
+
+V
+
+3.3
+
+V
+
+3.1
+
+V
+
+2.9
+
+V
+
+mV
+
+165
+
+mV
+
+320
+
+mV
+
+ms
+
+0.95
+
+1
+
+1.9
+
+2
+
+1.05
+
+s
+
+2.1
+
+s
+
+200
+
+ms
+
+5.7
+
+6
+
+6.3
+
+s
+
+15.2
+
+16
+
+16.8
+
+s
+
+1.9
+
+2
+
+2.1
+
+s
+
+3.8
+
+4
+
+4.2
+
+s
+
+150
+
+°C
+
+20
+
+°C
+
+120
+
+°C
+
+49
+
+50
+
+51
+
+A
+
+1.42
+
+1.435
+
+1.45
+
+V
+
+1.296
+
+1.31
+
+1.324
+
+V
+
+1.133
+
+1.145
+
+1.157
+
+V
+
+0.99
+
+1
+
+1.01
+
+V
+
+0.911
+
+0.921
+
+0.931
+
+V
+
+0.836
+
+0.845
+
+0.854
+
+V
+
+0.738
+
+0.746
+
+0.754
+
+V
+
+0.68
+
+0.687
+
+0.694
+
+V
+
+0.602
+
+0.609
+
+0.616
+
+V
+
+0.556
+
+0.562
+
+0.568
+
+V
+
+0.283
+
+0.288
+
+0.293
+
+V
+
+0.303
+
+0.309
+
+0.315
+
+V
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+(40-103AT)
+
+VT4 VPCB_OTP
+
+NTC VT3 temperature threshold (45-103AT) NTC VT3 temperature threshold (50-103AT) NTC VT3 temperature threshold (55-103AT) NTC VT4 temperature threshold (60-103AT) PCB_OTP temperature threshold
+PCB_OTP temperature threshold
+
+Logic I/O Pin
+
+VIL
+
+/INT,SDA,SCL, Low logic voltage threshold
+
+VIH
+
+/INT,SDA,SCL, High logic voltage threshold
+
+Watchdog Timer
+
+TWDT
+
+Watchdog Timer
+
+Safety Timer
+
+TSAFETY
+
+Safety Timer for Charging_TC Safety Timer for Charging_CC
+
+SYS RESET
+
+Idischarge
+
+Falling Hysteresis(Rising) Falling Hysteresis(Rising) Falling Hysteresis(Rising) Falling Hysteresis(Rising) Falling Hysteresis(Rising) Falling Hysteresis(Rising)
+160s
+CHG_TMR=3hrs
+
+0.237
+
+0.242
+
+0.247
+
+V
+
+0.254
+
+0.259
+
+0.264
+
+V
+
+0.2
+
+0.205
+
+0.209
+
+V
+
+0.214
+
+0.219
+
+0.224
+
+V
+
+0.17
+
+0.174
+
+0.178
+
+V
+
+0.182
+
+0.186
+
+0.190
+
+V
+
+0.144
+
+0.149
+
+0.154
+
+V
+
+0.154
+
+0.159
+
+0.164
+
+V
+
+0.237
+
+0.242
+
+0.247
+
+V
+
+0.254
+
+0.259
+
+0.264
+
+V
+
+0.17
+
+0.174
+
+0.178
+
+V
+
+0.182
+
+0.186
+
+0.190
+
+V
+
+0.4
+
+V
+
+1.3
+
+V
+
+160
+
+s
+
+1
+
+hours
+
+3
+
+hours
+
+15
+
+mA
+
+(1) In Fully On mode, this IC can work in 3V VIN, otherwise, VIN needs to be higher than the setting value of VINDPM.
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 9
+
+SOUTHCHIP SEMICONDUCTOR 8 Functional Block Diagram
+
+SC7061 DATASHEET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 10
+
+SOUTHCHIP SEMICONDUCTOR
+9 Feature Description
+9.1 Operation
+The SC7061 is an I2C-controlled , single-cell, Li-ion or Lipolymer battery charger with a complete power path management function. The full-charge function includes trickle charge (TC), constant-current charge (CC) and constant voltage (CV) regulation, charge termination, autorecharge, and a built-in timer. The power path function allows the input source to power the system and charge the battery simultaneously. The system load requirement always has priority to the charge current. When the input power is limited due to an input current limit or input voltage limit, the IC reduces the charge current automatically until the battery supplements the system load.
+The SC7061 integrates a 160m LDO FET between IN and SYS and a 70m battery FET between SYS and BATT.
+In charging mode, the on-chip 70m battery FET works as a fully featured linear charger with trickle charge, constant current charge, constant voltage charge, charge termination, auto-recharge, NTC monitoring, built-in timer control, and thermal protection. The charge current can be programmed via the I2C interface. The IC adjusts the charge current when the die temperature exceeds the thermal regulation threshold (120°C default).
+In supplement mode, the 70m battery FET is fully turned on to connect the battery to the system load when the input power is not sufficient enough to power the system load. When the input is removed, the 70m battery FET is also fully turned on to allow the battery to power up the system.
+The system load is satisfied in priority, and the remaining current is used to charge the smart power path management battery. The SC7061 reduces the charging current or uses power from the battery to satisfy the system load when its demand is over the input power capacity.
+9.2 Power Supply
+The internal bias circuit of the IC is powered from the higher voltage of either IN or BATT. When IN or BATT rises above its respective under-voltage lockout (UVLO) threshold, the sleep comparator, battery depletion comparator, and battery FET driver are all active. The I2C interface is ready for communication, and all registers are reset to the default value. The host can access all of the registers.
+
+SC7061 DATASHEET
+9.3 Input OVP and UVLO
+The SC7061 has an input over-voltage protection (VIN _OVP) and an input UVLO threshold. Once the input voltage is out of its normal range, the LDO FET(Q1) is turned off immediately. When the input voltage is a good source, a 200us immunity timer becomes active. If the input voltage is still normal until the 200us expires, the system starts up. Otherwise, Q1 remains off.
+
+Figure 1 Input voltage detection
+9.4 Power Path Management
+The SC7061 employs a pass-through power path structure with the battery FET (Q2) to decouple the system from the battery. This allows for separate control between the system and the battery. The system is given the priority to start up, even with a deeply discharged or missing battery. When the input power is available, even with a depleted battery, the system voltage is always regulated to VSYS_REG by the integrated LDO FET.
+The direct power structure consists of a LDO FET between IN and SYS and a battery FET between SYS and BATT. The LDO FET and battery FET can be controlled by the I2C.
+
+FET ON/OFF changed
+
+Hi-Z mode and charge control
+
+Set EN_HIZ to 1
+
+Set /CEB to 1
+
+LDO FET
+
+OFF
+
+Do not care
+
+BAT FET(charging)
+
+Do not care
+
+OFF
+
+BAT FET(discharging)
+
+Do not care
+
+Do not care
+
+Table 1 FET control via I2C
+For the system voltage control, when the input voltage is higher than VSYS_REG, the system voltage is regulated to VSYS_REG. When the input voltage is lower than VSYS_REG,
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 11
+
+SOUTHCHIP SEMICONDUCTOR
+(higher than VIN_DPM) the LDO FET is fully on with the input current limit.
+9.5 Battery Charge Management
+The SC7061 provides charge management functions for 1 cell Li-ion battery. The typical charge profile is shown in Figure 2.
+
+SC7061 DATASHEET
+
+EN_TERM
+0 1 1
+
+TERM_TMR
+
+Fully charged
+
+Operation
+
+Charge status
+
+Do not care
+
+Keep CV charge
+
+Charge
+
+0
+
+Charge done Charge done
+
+1
+
+Keep CV charge
+
+Charge done
+
+Table 2 Termination Function top off timer disable
+
+Figure 2 Typical Charge Profile
+9.5.1 Trickle Charge
+When VBAT is lower than VBAT_TC , the SC7061 charges the battery cells in trickle charge mode(TC) which can be programmed via REG11H bit[3:0], default is 5mA.
+9.5.2 Constant Current Charge When VBAT voltage is charged above VBAT_TC, the SC7061 enters into constant current charge (CC) mode. The constant current can be programmed via REG12H bit[7:0], default is 256mA.
+9.5.3 Constant Voltage Charge When the battery voltage rises to the battery-full voltage (VBAT_REG) set via REG 13H bit[6:0], default is 4.2V, the charge mode changes from CC mode to CV mode. In CV mode, the battery voltage is regulated at VBAT_REG. The charge current automatically drops.
+9.5.4 Charge Termination/End of Charge When below conditions are valid, the SC7061 recognizes the battery cell is fully charged:
+1) The charge current is lower than ITERM and in CV charge.
+2) Above condition is met with 3.2s deglitch time.
+The termination charge current threshold (ITERM) can be programmed via REG 11H bit[7:4], default is 5mA.
+
+EN_TERM 1
+
+TERM_TMR
+
+Top Off Timer Counting
+
+Operation
+
+Charge status
+
+Charging
+
+Charging
+
+Do not care
+
+Top Off Timer end
+
+Operation
+
+Charge status
+
+Charge done Charge done
+
+Table 3 Termination Function top off timer enable
+During the entire charging process, the actual charge current may be less than the register setting due to other loop regulations, such as dynamic power management (DPM) regulation (input voltage, input current) or thermal regulation. In this cases, the charger will not report EOC.
+A new charge cycle starts when any of the following conditions are valid:  The input power is recycled .  Battery charging is enabled via the I2C.  Auto-recharge kicks in.
+Under the following conditions:  No thermistor fault at NTC Cold and Hot.  No safety timer fault.  No battery over-voltage event.  BATFET is not forced off.
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 12
+
+SOUTHCHIP SEMICONDUCTOR
+9.5.5 TOP OFF TIMER
+At low termination current , due to the comparator offset, the actual termination current may be higher than the termination target. In order to compensate for comparator offset, a programmable top-off timer can be applied after termination is detected. The termination timer will follow safety timer constraints, such that if safety timer is suspended, so will the termination time. TOPOFF_ACTIVE bit reports whether the top off timer is active or not. The host can read CHRG_STAT and TOPOFF_ACTIVE to find out the termination status.
+Top off timer gets reset at one of the following conditions:
+1. Charge disable to enable
+2. Termination status low to high
+3. REG_RST register bit is set
+The top-off timer settings are read in once termination is detected by the charger. Programming a top-off timer value via REG14H [6:3] after termination will have no effect unless a recharge cycle is initiated. An /INT is asserted to the host when entering top-off timer segment as well as when top-off timer expires.
+9.5.6 Auto Recharge
+When the battery is fully charged and charging is terminated/done, the battery may be discharged due to system consumption or self-discharge. When the battery voltage is discharged below the recharge threshold and VIN is still in the operating range, the SC7061 begins another new charging cycle automatically without having to restart a charging cycle manually.
+The auto-recharge function is valid only when EN_TERM = 1 and TERM_TMR = 0.
+9.6 Battery OVP
+The SC7061 is designed with a built-in battery over-voltage limit (about 130mV higher than VBAT_REG). When a battery over-voltage event occurs, the SC7061 suspends charging immediately and asserts a fault.
+9.7 Input Current and Input Voltage-Based Power Management
+To meet the input source's (typically USB) maximum current limit specification, the SC7061 uses an input current-based power management by monitoring the input current continuously. The total input current limit can be programmed via the I2C to prevent the input source from being over-loaded.
+
+SC7061 DATASHEET
+If the preset input current limit is higher than the rating of the input source, the back-up input voltage-based power management also works to prevent the input source from being over-loaded. Either the input current limit or the input voltage limit is reached, the Q1 FET between IN and SYS are regulated so that the total input power is limited. As a result, the system voltage drops. Once the system declines to a minimum value of VSYS_REG - 135mV and VIN 345mV, the charge current is reduced to prevent the system voltage from dropping further. The voltage-based DPM regulates the input voltage to VIN_MIN when the load is over the input power capacity. VIN_MIN set via the I2C should be at least 250mV higher than VBAT_REG to ensure the stable operation of the regulator.
+9.7.1 Battery Supplement Mode The charge current is reduced to keep the input current or input voltage in regulation when DPM occurs. If the charge current is reduced to zero and the input source is still overloaded due to a heavy system load, the system voltage begins decreasing. Once the system voltage drops to 30mV below the battery voltage, the SC7061 enters battery supplement mode, and the ideal diode mode is enabled. The battery FET is regulated to keep VBAT - VSYS at 22.5mV when IDSCHG (supplement current) * RON_BAT is lower than 22.5mV. In the case that IDSCHG * RON_BAT is higher than 22.5mV, the battery FET is fully turned on to maintain the ideal forward voltage. When the system load decreases, once VSYS is higher than VBAT+ 20mV, the ideal diode mode is disabled. Figure 3 shows the dynamic power management and battery supplement mode operation profile.
+Figure 3 Typical DPM Operation Profile
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 13
+
+SOUTHCHIP SEMICONDUCTOR
+9.8 Battery Regulation Voltage
+The battery voltage for the constant voltage regulation phase is VBAT_REG. When VBAT_REG = 4.2V, it has a ±0.5% accuracy .
+9.9 Negative Temperature Coefficient (NTC) Temperature Sensor
+The SC7061 monitors the battery cells' temperature through NTC pin once VIN is above ULVO threshold. It can support NTC or JEITA standard flexibly by different register setting.
+
+Figure 4 NTC&JEITA Operation
+In the SC7061, the I2C default setting is Disable. This function can be changed through the I2C .
+
+I2C Control
+
+EN_NTC
+
+EN_PCB_OTP
+
+Function
+
+0
+
+x
+
+Disable
+
+1
+
+1
+
+NTC/JEITA
+
+1
+
+0
+
+PCB_OTP
+
+Table 4 NTC Function Selection
+When PCB_OTP is selected and the NTC voltage is lower than the PCB_OTP threshold, both the LDO FET and battery FET or only battery FET are off. The PCB_OTP fault also sets the NTC_FAULT status to 1 to show the fault. Operation resumes once the NTC voltage is higher than the PCB_OTP threshold.
+The NTC/JEITA function works only in charge mode. Once the NTC voltage is Cold or Hot , the SC7061 stops charging and report it on the status bits. Charging resumes
+
+SC7061 DATASHEET
+automatically after the temperature falls back into the safe range.
+9.10 Safety Timer
+The IC provides both a trickle charge and a constant current charge safety timer to prevent extended charging cycles due to abnormal battery conditions. The safety timer is one hour for trickle charge. The constant current charge (including cv charge) safety timer can be programmed through the I2C, default is 5 hours. The safety timer feature can be disabled via the I2C. Safety timer will double when DPM , thermal regulation or NTC Cool, this feature can also be disabled by I2C.
+During the fault(VBUSOVP, VBATOVP, NTC_FAULT, thermal shutdown), timer is suspended. Once the fault goes away, timer resumes.
+The following actions can restart the safety timer:
+ A new charge cycle is kicked in
+ Toggle charge enable
+ Toggle safety timer enable
+ Toggle software reset
+9.11 Host Mode and Default Mode
+The SC7061 is a host-controlled device. After the power-on reset, the SC7061 starts up in a watchdog timer expiration state or default mode. All registers are in their default settings.
+The watchdog timer works in both charge and discharge mode. When the watchdog timer runs out, most registers return to the default value (refer to the I2C Register Map section). When the watchdog timer is out in both charge and discharge mode, both the LDO FET and battery FET are turned off. They turn on again automatically after TRST_DUR.
+To save quiescent current during discharge mode, the watchdog timer can be turned off.
+Any write to the SC7061 switches it to host mode. All charge parameters are programmable. If the watchdog timer is not disabled, the host must reset the watchdog timer regularly by writing 1 to Reg 0X5A[0] before the watchdog timer expires to keep the device in host mode. Once the watchdog timer expires, the SC7061 goes back to default mode. The watchdog timer limit can also be programmed or disabled by the host control.
+Operation can also be switched to default mode when one of the following conditions are valid:
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 14
+
+SOUTHCHIP SEMICONDUCTOR
+ Refresh input without battery.
+ Re-insert battery with no VIN.
+ Register reset.
+9.12 Battery Discharge
+If the battery is connected and the input source is missing, the battery FET is fully on when VBAT is above the VBAT_UVLO threshold. The 70m battery FET minimizes conduction loss during discharge. The quiescent current of the SC7061 is as low as 6.1A in this mode. The low on resistance and low quiescent current help extend the running time of the battery.
+9.13 Over-Discharge Current Protection
+The SC7061 has an over-discharge current protection in discharge mode and supplement mode. Once IBAT exceeds the programmable discharge current limit (2A default), the battery FET turns off after a 60s delay. The SC7061 enters hiccup mode as part of the over-current protection (OCP). The discharge current can be programmed high to 3.2A through the I2C. If the discharge current goes high and reaches the internal fixed current limit (about 4A), the battery FET turns off and begins hiccup mode immediately.
+Similarly, when the battery voltage falls below the programmable VBAT_UVLO threshold (2.76V default), the battery FET turns off to prevent an over-discharge.
+9.14 System Short-Circuit Protection
+The SC7061 features SYS node short-circuit protection (SCP) for both the IN to SYS path and the BAT to SYS path.
+The system voltage is monitored continuously. If VSYS is lower than 1.5V, system SCP for both the IN to SYS path and the BAT to SYS path is active. IDSCHG decreases to half of the original value.
+For the IN to SYS path, once IIN is over the protection threshold (about 4A), both the LDO FET and battery FET are turned off immediately, and the SC7061 enters hiccup mode. Otherwise, the maximum current limit is not reached. When the setting input current limit is reached, IIN is regulated at IIN_LIM. Hiccup mode also starts after a 60s delay. The hiccup mode interval is 800s.
+For the BAT to SYS path, once IBAT is over the 4A protection threshold, both the LDO FET and battery FET are turned off immediately, and the SC7061 enters hiccup mode. When the battery discharge current limit threshold is
+
+SC7061 DATASHEET
+
+reached, hiccup mode starts after a 60s delay. The hiccup mode interval is 800s.
+If a system short-circuit occurs when both the input and battery are present, the protection mechanism of both paths work, with the faster one dominating the hiccup operation.
+9.15 /INT
+The SC7061 also has an alert mechanism that can output an interrupt signal via /INT to notify the system of the operation by outputting a 256s low-state /INT pulse. All of the below events can trigger an /INT output:
+ Good input source detectedVBUS plug in
+ VIN_UVLOVBUS plug out or VIN_OVP
+ Charge done
+ Charging status change(Not charge ,TC, CC, CV  EOC)
+ VINDPM/IINDPM event detected (can be masked)  Watchdog timer out, thermal shutdown, safety timer
+out, battery OVP, NTC COLD/HOT  Top off timer counting end
+9.16 Battery Disconnection Function
+In applications where the battery is not removable, it is essential to disconnect the battery from the system for shipping mode or to allow the system power to be reset during the application. The SC7061 provides both shipping mode and system reset mode for different applications.
+
+Items
+
+Enter Shipping
+Mode
+
+Exit Shipping Mode
+
+Set EN_Shipping
+_Mode to 1
+
+/INT H to L for 2s
+
+VIN Plug IN
+
+LDO FET
+
+Do not care Do not care
+
+On
+
+BATFET
+
+Off
+
+On
+
+On
+
+Table 5 Shipping Mode Control
+The IC has a register bit for battery disconnection control (EN_Shipping_Mode bit). If this bit is set to 1, the SC7061 enters shipping mode after a delay time. The battery FET turns off, and the EN_Shipping_Mode bit refreshes to 0
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 15
+
+SOUTHCHIP SEMICONDUCTOR
+after the battery FET turns off. Pull the /INT pin down or plug in the input adapter can wake the SC7061 up from shipping mode.
+9.17 System Reset Function
+The SC7061 can also reuse an /INT pin to cut off the path from the battery to the system under the condition needed to reset the system manually. Once the logic at /
+INT is set low for longer than TRST_DEL, the battery is disconnected from the system by turning off the battery FET. The off state lasts for TRST_DUR. Then the battery FET is turned on automatically, and the system is powered by the battery again. During the off period, the /INT pin is not limited to be high or low.
+
+SC7061 DATASHEET
+Figure12 Bit transfer on the I2C bus 9.18.3 START and STOP Conditions All transactions begin with a START (S) and are terminated by a STOP (P). A HIGH to LOW transition on the SDA line while SCL is HIGH defines a START condition. A LOW to HIGH transition on the SDA line while SCL is HIGH defines a STOP condition. START and STOP conditions are always generated by the master. The bus is considered to be busy after the START condition. The bus is considered to be free again a certain time after the STOP condition.
+
+Figure 5 System Reset Operation
+9.18 I2C
+9.18.1 I2C Interface
+The IC features I2C interface, so the MCU or controller can control the IC flexibly. The 7-bit I2C address of the chip is 0x07. The SDA and SCL pins are open drain and must be connected to the positive supply voltage via a current source or pull-up resistor. When the bus is free, both lines are HIGH. The I2C interface supports both standard mode (up to 100kbits) and fast mode (up to 400k bits with 5 k pull up resistor at SCL pin and SDA pin respectively).
+9.18.2 Data Validity
+The data on the SDA line must be stable during the HIGH period of the clock. The HIGH or LOW state of the data line can only change when the clock signal on the SCL line is LOW. One clock pulse is generated for each data bit transferred.
+
+Figure13 START and STOP conditions
+9.18.4 Byte Format
+Every byte put on the SDA line must be eight bits long. The number of bytes that can be transmitted per transfer is unrestricted. Each byte must be followed by an Acknowledge bit. Data is transferred with the Most Significant Bit (MSB) first. If a slave cannot receive or transmit another complete byte of data until it has performed some other function, for example servicing an internal interrupt, it can hold the clock line SCL LOW to force the master into a wait state. Data transfer then continues when the slave is ready for another byte of data and releases clock line SCL.
+
+Figure14 Data transfer on the I2C bus
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 16
+
+SOUTHCHIP SEMICONDUCTOR
+9.18.5 Acknowledge (ACK) and Not Acknowledge (NACK)
+The acknowledge takes place after every byte. The acknowledge bit allows the receiver to signal the transmitter that the byte was successfully received and another byte may be sent. During data is transferred, the master can either be the transmitter or the receiver. No matter what it is, the master generates all clock pulses, including the acknowledge ninth clock pulse.
+The transmitter releases the SDA line during the acknowledge clock pulse so the receiver can pull the SDA line LOW and it remains stable LOW during the HIGH period of this clock pulse.
+When SDA remains HIGH during this ninth clock pulse, this is defined as the Not Acknowledge signal. The master can then generate either a STOP condition to abort the transfer, or a repeated START condition to start a new transfer.
+9.18.6 The slave address and R/W bit
+Data transfers follow the format shown in below. After the START condition (S), a slave address is sent. This address is seven bits long followed by an eighth bit which is a data direction bit (R/W) -- a `zero' indicates a transmission (WRITE), a `one' indicates a request for data (READ). A data transfer is always terminated by a STOP condition (P) generated by the master. However, if a master still wishes to communicate on the bus, it can generate a repeated START condition (Sr) and address another slave without first generating a STOP condition.
+
+SC7061 DATASHEET
+Figure17 Single Write
+Figure18 Single Read If the register address is not defined, the charger IC send back NACK and go back to the idle state. 9.18.8 Multi-Read and Multi-Write The IC supports multi-read and multi-write for continuous registers.
+Figure19 Multi-Write
+Figure20 Multi-Read
+
+Figure15 complete data transfer
+Figure16 The first byte after the START procedure 9.18.7 Single Read and Write
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 17
+
+SOUTHCHIP SEMICONDUCTOR
+10 Application Information
+10.1 Input Capacitor Selection
+Typically, a 4.7F X5R ceramic capacitor for IN pin and a 1F X5R ceramic capacitor for VDD pin should be sufficient to suppress the power supply noise .
+10.2 Output Capacitor Selection
+Typically, a 10F X5R ceramic capacitor for SYS pin and a 4.7F X5R ceramic capacitor for BATT pin to maintain the stability of the charger as well as to bypass any transient load current.
+10.3 Layout Guideline
+Put the external capacitors as close to the IC as possible to make sure the smallest input inductance and the ground impedance.
+The PCB trace to connect the capacitor between VDD and GND is very important, and it should be put very close to the IC.
+
+SC7061 DATASHEET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 18
+
+SOUTHCHIP SEMICONDUCTOR 11 Register Map
+7-bit address: 0x07
+
+SC7061 DATASHEET
+
+Addr
+00H 01H 02H 10H 11H 12H 13H 14H 15H
+16H
+
+Register
+PRODUCT ID DEVICE ID ADDRESS CHG INPUT
+CHR PRE TERM CHG CC CHG CV CHG_CF1 CHG_CF2
+VPRE
+
+Type
+R R R RW RW RW RW RW RW
+
+Default value @POR
+0011XXXX 00000110 111XXXXX 10011111 00100010 01000000 X0111100 10000100 10001001
+
+RW
+
+01XXXXXX
+
+Bit 7
+
+Bit 6
+
+Bit 5
+
+Bit 4
+
+Bit 3
+
+Bit 2
+
+Bit 1
+
+Bit 0
+
+RESERVED VREC
+
+MAF ID ADDR
+VIN_REG ITERM
+VSYS_REG
+
+MAJOR ID
+
+MINOR ID
+
+DEVICE ID
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+IIN_LIM
+
+IPRE
+
+ICC
+
+VBAT_REG
+
+TTOP OFF
+
+VBAT UVLO
+
+IDISCHG
+
+VPRE
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+17H
+
+UCP
+
+RW
+
+10X11111
+
+EN TERM
+
+TERM TMR
+
+RESERVED
+
+IUCP
+
+18H
+
+EN CTRL
+
+RW
+
+1110000X
+
+EN THERMAL
+
+TJREG
+
+EN NTC
+
+EN PCBOTP
+
+DNTC
+
+RESERVED
+
+19H
+
+JEITA
+
+RW
+
+10110101
+
+JEITA_TW_ISET
+
+JEITA_T3_VSET
+
+JEITA_T2_TEMP
+
+JEITA_T3_TEMP
+
+INT_PULLLOW
+
+1AH
+
+SYS CTRL1
+
+RW
+
+XX101100
+
+RESERVED RESERVED _FUNCTION_E
+
+T_SHIPPING_MODE_DELAY
+
+N
+
+T_RST_DEL
+
+T_RST_DUR
+
+1BH
+
+SYS CTRL2
+
+RW
+
+101X1011
+
+EN_INT_PUL SE
+
+T_INT_EX_S HIPPING_M
+ODE
+
+EN_BATOCP
+
+RESERVED
+
+EN_TIMER
+
+TCHG
+
+EN_TMR_2X
+
+1CH
+
+SYS CTRL3
+
+RW
+
+0XX10111
+
+EN_LOOP_I NT
+
+RESERVED
+
+RESERVED
+
+VBATLOW_COMM
+
+TWD
+
+EN_WD_DIS CHG
+
+1DH
+
+EN&RESET
+
+RW
+
+01001110
+
+EN_HIZ
+
+/CEB
+
+EN_DRC
+
+EN_SHIPPING _MODE
+
+C_Q1_2X_EN
+
+C_BATFET_2X _EN
+
+DPM_EN
+
+REG_RST
+
+22H
+
+STAT0
+
+R
+
+XXXXXXXX
+
+Q1_CC_LOO P_STAT
+
+BATFET_CC _LOOP_STA
+T
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+30H
+
+STAT1
+
+R
+
+X0000000
+
+RESERVED
+
+CHG STAT
+
+DPM_STAT
+
+PG_STAT
+
+THERMAL_STAT DRC_STAT
+
+Q1&Q2_STAT
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 19
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+31H
+
+STAT2
+
+R
+
+0XXX0XXX
+
+WD_STAT
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+BAT_LOW_CO MM_STAT
+
+NTC_STAT
+
+32H
+
+STAT3
+
+R
+
+00000XXX
+
+VINOVP/UVL O
+
+TSD
+
+SAFETY_TIME R_OUT
+
+UCP_STAT
+
+TOP_OFF_AC TIVE
+
+RESERVED
+
+RESERVED RESERVED
+
+40H
+
+INT0
+
+RW1 C
+
+00000000
+
+CHRG_STAT _CHANGING
+_INT
+
+EOC_INT
+
+DPM_INT
+
+PG_INT
+
+THERMAL_INT
+
+DRC_INT
+
+VINDPM_INT
+
+TOP_OFF_TI MER_INT
+
+41H
+
+INT1
+
+RW1 C
+
+00000000
+
+VINFAULT_I NT
+
+THERMAL_ BAT_FAULT_IN SAFETY_TIME
+
+SD_INT
+
+T
+
+R_OUT_INT
+
+NTC_INT
+
+DRC_Iin_Ibat_ Current limit_INT
+
+DRC_UC_IN DRC_RCP_IN
+
+T
+
+T
+
+42H
+
+INT2
+
+RW1 C
+
+XXXXX000
+
+RESERVED RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+BAT_SYS_PR E_INT
+
+NTC_STAT_ CHANGE_IN
+T
+
+WD_FAULT_I NT
+
+43H
+
+INT3
+
+RW1 C
+
+00XXXXXX
+
+Q1&Q2_ON_I Q1&Q2_OFF
+
+NT
+
+_INT
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+44H
+
+INT4
+
+RW1 C
+
+0XXXXXXX
+
+MIN_UCP INT RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+50H
+
+MASK0
+
+CHRG_STAT
+
+RW
+
+00000100
+
+_CHANGING EOC_INT_M DPM_INT_M
+
+_INT_M
+
+PG_INT_M
+
+THERMAL_INT _M
+
+DRC_INT_M
+
+VINDPM_INT TOP_OFF_TI
+
+_M
+
+MER_INT_M
+
+51H
+
+MASK1
+
+RW
+
+00000111
+
+VINFAULT_I NT_M
+
+THERMAL_ BAT_FAULT_IN SAFETY_TIME
+
+SD_INT_M
+
+T_M
+
+R_OUT_INT_M
+
+NTC_INT_M
+
+DRC_Iin_Ibat_ Current
+limit_INT_M
+
+DRC_UCP_I DRC_RCP_IN
+
+NT_M
+
+T_M
+
+52H
+
+MASK2
+
+RW
+
+XXXXX100
+
+RESERVED RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+BAT_SYS_PR E_INT_M
+
+NTC_STAT_ CHANGE_IN
+T_M
+
+WD_FAULT_I NT_M
+
+53H
+
+MASK3
+
+RW
+
+11XXXXXX
+
+Q1&Q2_ON_I Q1&Q2_OFF
+
+NT_M
+
+_INT_M
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+54H
+
+MASK4
+
+RW
+
+1XXXXXXX
+
+MIN_UCP INT_M
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED RESERVED
+
+5AH
+
+WD RESET
+
+RW1 C
+
+XXXXXXX0
+
+RESERVED RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+RESERVED
+
+WD RESET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 20
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 00H PRODUCT ID (BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+R
+
+MAF_ID[3]
+
+6
+
+R
+
+MAF_ID[2]
+
+5
+
+R
+
+MAF_ID[1]
+
+4
+
+R
+
+MAF_ID[0]
+
+3
+
+R
+
+MAJOR_ID[1]
+
+2
+
+R
+
+MAJOR_ID[0]
+
+1
+
+R
+
+MINOR_ID[1]
+
+0
+
+R
+
+MINOR_ID[0]
+
+Default value @POR
+0 0 1 1 X X X X
+
+Reset by REG_RST
+NA NA NA NA NA NA NA NA
+
+Reset by WTD
+NA NA NA NA NA NA NA NA
+
+Description
+Manufacture ID Major version ID Minor version ID
+
+REG 01H DEVICE ID(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+R
+
+DEVICE_ID[7]
+
+6
+
+R
+
+DEVICE_ID[6]
+
+5
+
+R
+
+DEVICE_ID[5]
+
+4
+
+R
+
+DEVICE_ID[4]
+
+3
+
+R
+
+DEVICE_ID[3]
+
+2
+
+R
+
+DEVICE_ID[2]
+
+1
+
+R
+
+DEVICE_ID[1]
+
+0
+
+R
+
+DEVICE_ID[0]
+
+Default value @POR
+0 0 0 0 0 1 1 0
+
+Reset by REG_RST
+NA NA NA NA NA NA NA NA
+
+Reset by WTD
+NA NA NA NA NA NA NA NA
+
+Description Device ID
+
+SC7061 DATASHEET
+Notes
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 21
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 02H ADDR(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+R
+
+6
+
+R
+
+Address
+
+5
+
+R
+
+4
+
+R
+
+REV
+
+3
+
+R
+
+REV
+
+2
+
+R
+
+REV
+
+1
+
+R
+
+REV
+
+0
+
+R
+
+REV
+
+Default value @POR
+1 1 1 X X X X X
+
+Reset by REG_RST
+NA NA NA NA NA NA NA NA
+
+Reset by WTD
+NA NA NA NA NA NA NA NA
+
+Description
+001: 01H; 010: 02H; 011: 03H; 100: 04H; 101: 05H; 110: 06H; 111: 07H
+
+Notes
+I2C Address. Default: 111 (07H)
+
+REG 10H CHG INPUT(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+R/W VIN_REG[3]
+
+6
+
+R/W VIN_REG[2]
+
+5
+
+R/W VIN_REG[1]
+
+4
+
+R/W VIN_REG[0]
+
+3
+
+R/W IIN_LIM[3]
+
+2
+
+R/W IIN_LIM[2]
+
+1
+
+R/W IIN_LIM[1]
+
+0
+
+R/W IIN_LIM[0]
+
+Default value @POR
+1 0 0 1 1 1 1 1
+
+Reset by REG_RST
+Y Y Y Y Y Y Y Y
+
+Reset by WTD
+N N N N N N N N
+
+Description
+640mV 320mV 160mV 80mV 480mA 240mA 120mA 60mA
+
+Notes
+Offset: 3.88V Range: 3.88V - 5.08V Default: 4.60V (1001)
+Offset: 100mA Range: 100mA -1000mA Default: 1000mA (1111)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 22
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 11H CHR PRE ITERM(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW ITERM[3]
+
+6
+
+RW ITERM[2]
+
+5
+
+RW ITERM[1]
+
+4
+
+RW ITERM[0]
+
+3
+
+RW IRRE[3]
+
+2
+
+RW IPRE[2]
+
+1
+
+RW IPRE[1]
+
+0
+
+RW IPRE[0]
+
+Default value @POR
+0 0 1 0 0 0 1 0
+
+Reset by REG_RST
+Y Y Y Y Y Y Y Y
+
+Reset by WTD
+Y Y Y Y Y Y Y Y
+
+Description
+16mA 8mA 4mA 2mA 16mA 8mA 4mA 2mA
+
+REG 12H CHG CC(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW ICC[7]
+
+6
+
+RW ICC[6]
+
+5
+
+RW ICC[5]
+
+4
+
+RW ICC[4]
+
+3
+
+RW ICC[3]
+
+2
+
+RW ICC[2]
+
+1
+
+RW ICC[1]
+
+0
+
+RW ICC[0]
+
+Default value @POR
+0 1 0 0 0 0 0 0
+
+Reset by REG_RST
+Y Y Y Y Y Y Y Y
+
+Reset by WTD
+Y Y Y Y Y Y Y Y
+
+Description
+512mA 256mA 128mA 64mA 32mA 16mA 8mA 4mA
+
+SC7061 DATASHEET
+Notes
+Offset: 1mA Range: 1mA - 31mA Default: 5mA (0010) Offset: 1mA Range: 1mA - 31mA Default: 5mA (0010)
+Notes
+CC charge current Range:4mA -1020mA Default:256 mA (01000000) 0000=0001:4mA(Low clamp)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 23
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 13H CHG CV (BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW REV
+
+6
+
+RW
+
+VBAT_REG[6]
+
+5
+
+RW
+
+VBAT_REG[5]
+
+4
+
+RW
+
+VBAT_REG[4]
+
+3
+
+RW
+
+VBAT_REG[3]
+
+2
+
+RW
+
+VBAT_REG[2]
+
+1
+
+RW
+
+VBAT_REG[1]
+
+0
+
+RW
+
+VBAT_REG[0]
+
+Default value @POR
+X 0 1 1 1 1 0 0
+
+Reset by REG_RST
+NA Y Y Y Y Y Y Y
+
+Reset by WTD
+NA Y Y Y Y Y Y Y
+
+Description
+640mV 320mV 160mV 80mV 40mV 20mV 10mV
+
+REG 14H CHG CFG1(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW
+
+VREC
+
+6
+
+RW
+
+TTOP_OFF[3]
+
+5
+
+RW
+
+TTOP_OFF[2]
+
+4
+
+RW
+
+TTOP_OFF[1]
+
+Default value @POR
+1
+0 0 0
+
+Reset by REG_RST
+Y
+Y Y Y
+
+Reset by WTD
+Y
+Y Y Y
+
+Description
+0: 100mV 1: 200mV 40mins 20mins 10mins
+
+3
+
+RW
+
+TTOP_OFF[0]
+
+0
+
+Y
+
+Y
+
+5mins
+
+2
+
+RW
+
+VBAT_UVLO[2]
+
+1
+
+RW
+
+VBAT_UVLO[1]
+
+0
+
+RW
+
+VBAT_UVLO[0]
+
+1
+
+Y
+
+0
+
+Y
+
+0
+
+Y
+
+Y
+
+360mV
+
+Y
+
+180mV
+
+Y
+
+90mV
+
+SC7061 DATASHEET
+Notes
+Offet:3.6V Range:3.6V-4.6V Default:4.2V(0111100) Clamp to 4.6V
+Notes
+Recharge Voltage Default: 200mV (1) Range: 0min(disable)75mins Default: disable(0000) During Top off timer active, charging status is charging Battery UVLO threshold; Offset:2.4V Range:2.4V-3.03V Default:2.76V(100)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 24
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 15H CHG CFG2(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW
+
+VSYS_REG[3]
+
+6
+
+RW
+
+VSYS_REG[2]
+
+5
+
+RW
+
+VSYS_REG[1]
+
+4
+
+RW
+
+VSYS_REG[0]
+
+3
+
+RW
+
+IDISCHARGE[3]
+
+2
+
+RW
+
+IDISCHARGE[2]
+
+1
+
+RW
+
+IDISCHARGE[1]
+
+0
+
+RW
+
+IDISCHARGE[0]
+
+Default value @POR
+1 0 0 0 1 0 0 1
+
+Reset by REG_RST
+Y Y Y Y Y Y Y Y
+
+Reset by WTD
+N N N N Y Y Y Y
+
+Description
+400mV 200mV 100mV 50mV 1600mA 800mA 400mA 200mA
+
+REG 16H VPRE (BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW VPRE[1]
+
+6
+
+RW VPRE[0]
+
+5
+
+RW REV
+
+4
+
+RW REV
+
+3
+
+RW REV
+
+2
+
+RW REV
+
+1
+
+RW REV
+
+0
+
+RW REV
+
+Default value @POR
+0
+1
+X X X X X X
+
+Reset by REG_RST
+Y
+Y
+NA NA NA NA NA NA
+
+Reset by WTD
+Y
+Y
+NA NA NA NA NA NA
+
+Description
+00: 2.8V 01: 3V 10: 3.2V 11: 3.4V
+
+SC7061 DATASHEET
+Notes
+Offset: 4.2V Range: 4.2V - 4.95V Default: 4.6V (1000) Offset: 200mA Range: 400mA ­ 3.2A 0000=0001=400mA Default: 2000mA (1001)
+Notes
+Pre charge to CC battery voltage Default: 3V (01)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 25
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 17H UCP(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW EN_TERM
+
+1
+
+Y
+
+0:Disable Y
+1:Enable
+
+6
+
+RW TERM_TMR
+
+5
+
+RW REV
+
+4
+
+RW IUCP[4]
+
+3
+
+RW IUCP[3]
+
+2
+
+RW IUCP[2]
+
+1
+
+RW IUCP[1]
+
+0
+
+RW IUCP[0]
+
+0
+
+Y
+
+0:Disable Y
+1:Enable
+
+X
+
+NA
+
+NA
+
+1
+
+Y
+
+Y
+
+480mA
+
+1
+
+Y
+
+Y
+
+240mA
+
+1
+
+Y
+
+Y
+
+120mA
+
+1
+
+Y
+
+Y
+
+60mA
+
+1
+
+Y
+
+Y
+
+30mA
+
+SC7061 DATASHEET
+Notes
+Termination setting (controlling the termination is allowed or not). Default: Enable (1) Termination timer control (when TERM_TMR is enabled, the IC will not suspend the charge current after the charge termination). Default: (0)
+Offset: 70mA Range: 70mA - 1000mA Default: 1000mA (11111)
+
+REG 18H EN CTL(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW EN_THERMAL
+
+6
+
+RW TJEG[1]
+
+5
+
+RW TJEG[0]
+
+4
+
+RW EN_NTC
+
+3
+
+RW EN_PCB_OTP
+
+2
+
+RW DNTC[1]
+
+1
+
+RW DNTC[0]
+
+0
+
+RW REV
+
+Default value @POR
+1
+1 1
+0
+0
+0 0 X
+
+Reset by Reset by Description
+
+REG_RST
+
+WTD
+
+0: disable thermal loop
+
+Y
+
+Y
+
+1: enable thermal loop
+
+Y
+
+Y
+
+00: 60; 01: 80; 10: 100
+
+Y
+
+Y
+
+; 11: 120
+
+0: Disable
+
+Y
+
+Y
+
+1: Enable
+
+0: Enable
+
+Y
+
+Y
+
+1: Disable
+
+Y
+
+Y
+
+00: 0% 01:5% 10:10%;
+
+Y
+
+Y
+
+11:100%
+
+NA
+
+NA
+
+Notes
+Default: Enable (1) Only works in EN_TERHMAL=1 Default: 120°C (11) Default: Disable(0)
+Default: Enable (0) Time period is 5s(0.2Hz). Default: 0% (00)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 26
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 19H JEITA(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset Description by WTD
+
+Notes
+
+7
+
+RW JEITA_T2_ISET[1]
+
+1
+
+Y
+
+Y
+
+CC current setting during
+
+T2(Cool) temperature range,
+
+as percentage of ICC
+
+00 : No Charge
+
+01 : 20% of ICC
+
+6
+
+RW JEITA_T2_ISET[0]
+
+0
+
+Y
+
+Y
+
+10: 50% of ICC
+
+Default:50% of ICC in NTC COOL(10)
+Don not work in Direct MODE
+
+11: 100% of ICC (default ,safety timer does not become 2X)
+
+5
+
+RW JEITA_T3_VSET[1]
+
+1
+
+Y
+
+Y
+
+CV charge voltage setting
+
+during T3(warm)
+
+temperature range.
+
+Default: VBAT_REG-
+
+00: No Charge
+
+100mV in NTC WARM(11)
+
+4
+
+RW JEITA_T3_VSET[0]
+
+1
+
+Y
+
+Y
+
+01: VBAT_REG
+
+Don not work in Direct
+
+MODE
+
+10: VBAT_REG -50mV
+
+11: VBAT_REG -100mV
+
+3
+
+RW JEITA_T2_TEMP[1]
+
+0
+
+Y
+
+Y
+
+00 : 1.145V(5°C)
+
+01 : 0.921V (10°C) (default)
+
+Default:1001
+
+2
+
+RW JEITA_T2_TEMP[0]
+
+1
+
+Y
+
+Y
+
+10 : 0.746V (15°C)
+
+11 : 0.609V (20°C)
+
+1
+
+RW JEITA_T3_TEMP[1]
+
+0
+
+Y
+
+Y
+
+00 : 0.288V (40°C)
+
+Default:4501
+
+01 : 0.242V (45°C) (default)
+
+10 : 0.205V (50°C)
+
+0
+
+RW JEITA_T3_TEMP[0]
+
+1
+
+Y
+
+Y
+
+11: 0.174V (55°C)
+
+PCBOTP is the same threshold with JEITA_T3_TEMP
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 27
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 1AH SYS CTL1(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW REV
+
+6
+
+RW REV
+
+5
+
+RW
+
+INT_PULLLOW_ FUNCTION_EN
+
+4
+
+RW
+
+TSHIPPING_DLY[1]
+
+3
+
+RW
+
+TSHIPPING_DLY[0]
+
+2
+
+RW
+
+TRST_DEL[1]
+
+1
+
+RW
+
+TRST_DEL[0]
+
+0
+
+RW
+
+TRST_DUR
+
+Default value @POR
+X X
+1
+0 1 1 0
+0
+
+Reset by REG_RST
+NA NA
+Y
+Y Y Y Y
+Y
+
+Reset by WTD NA NA
+N
+N N Y Y
+N
+
+Description
+Pull /INT low to exit shipping mode or system reset: 0: Disable 1: Enable 00: 0s ; 01: 1s ; 10: 2s ; 11: 4s
+00: 6s; 01: 12s; 10: 16s; 11: 20s
+0:2s; 1:4s
+
+Notes
+Enter shipping mode deglitch time Default: 1s (01) Pull INT low to reset system. Default: 16s(10) BATFET Off Time during system reset. Default: 2s(0)
+
+REG 1BH SYS CTL2(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+Notes
+
+7
+
+RW EN_INT_PULSE
+
+1
+
+Y
+
+0: disable INT pulse output Do not affect INT existing
+
+Y
+
+1: enable INT pulse output
+
+shipping mode and system reset function.
+
+Default: enable (1)
+
+6
+
+RW
+
+TINT_EX_SHIPPING_DEL
+
+0
+
+Y
+
+Y
+
+0: 2s; 1: 200ms
+
+Default: 2s (0)
+
+5
+
+RW EN_BATOCP
+
+1
+
+Y
+
+0: disable BATOCP function
+
+N
+
+Default: Enable (1)
+
+1: enable BATOCP function
+
+4 RW1C REV
+
+X
+
+NA
+
+NA
+
+3
+
+RW EN_TIMER
+
+1
+
+Y
+
+0:Disable Y
+1:Enable
+
+Safety timer setting. Default: Enable timer (1)
+
+2
+
+RW TCHG[1]
+
+1
+
+RW TCHG[0]
+
+0
+
+Y
+
+1
+
+Y
+
+Y
+
+00: 3hrs; 01: 5 hrs; 10: 8hrs; CC charge safety timer
+
+11: 12hrs Y
+
+Default: 5hrs(01)
+
+0
+
+RW EN_TMR_2X
+
+1
+
+Y
+
+0: Disable 2X extended
+
+Default: Enable (1)
+
+safety timer during DPM and
+
+thermal regulation Y
+1: Enable 2X extended
+
+safety timer during DPM and
+
+thermal regulation
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 28
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 1CH SYS CTL3(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+Notes
+
+7
+
+RW EN_LOOP_INT
+
+0
+
+Y
+
+Enable loop interrupt when
+
+interrupt status is not
+
+Y
+
+cleared
+
+Default: disable (0)
+
+0: disable
+
+1: enable
+
+6
+
+RW REV
+
+X
+
+NA
+
+NA
+
+5
+
+RW REV
+
+X
+
+NA
+
+NA
+
+4
+
+RW
+
+VBAT_LOW[1]
+
+3
+
+RW
+
+VBAT_LOW[0]
+
+1
+
+Y
+
+0
+
+Y
+
+Y
+
+00: 3.2V; 01: 3.3V; 10: 3.4V;
+
+11: 3.5V Y
+
+Default:3.4V(10)
+
+2
+
+RW TWD[1]
+
+1
+
+RW TWD[0]
+
+1
+
+Y
+
+1
+
+Y
+
+N
+
+00: disable WD; 01: 40s; 10: Default: 160s(11)
+
+80s; 11: 160s N
+
+disable WD works for both charging and discharging
+
+0
+
+RW EN_WD_DISCHG
+
+1
+
+Y
+
+0:Disable
+
+N
+
+1:Enable
+
+Watchdog control in discharge mode.
+Default: Enable (1)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 29
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 1DH EN&RESET(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW EN_HIZ
+
+6
+
+RW /CEB
+
+5
+
+RW EN_DRC
+
+4
+
+RW
+
+EN_SHIPPING_ MODE
+
+Default value @POR
+0
+1
+
+Reset by REG_RST
+Y
+Y
+
+Reset by WTD
+Y
+Y
+
+Description
+0: Disable 1: Enable 0: Charger enable 1: Charger disable
+
+0
+
+Y
+
+Y
+
+0: Disable 1: Enable
+
+0
+
+Y
+
+N
+
+0: Enable(BATFET ON) 1: Turn off(BATFET OFF)
+
+3
+
+RW C_Q1_2X_EN
+
+1
+
+Y
+
+Y
+
+0: disable 1: enable current double
+
+2
+
+RW
+
+C_BATFET_2X_ EN
+
+1
+
+Y
+
+1
+
+RW DPM_EN
+
+0 RW1C REG RESET
+
+1
+
+Y
+
+0
+
+N
+
+Y
+
+0: disable 1: enable current double
+
+Y
+
+0: disable 1: enable
+
+N
+
+0: Keep current setting 1: Reset
+
+Notes
+Default: disable(0)
+Default: disable(1) Control the Direct mode. Default: disable(0)
+Works both for offset and step double Default: enable(1) Works both for offset (except ITERM & IPRE) and step double Default: enable(1) Default: enable(1)
+Default: Keep current setting(0)
+
+REG 22H STAT0 (BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+R
+
+Q1_CC_LOOP_S TAT
+
+X
+
+NA
+
+0: not in CC Loop NA
+1: in CC Loop
+
+6
+
+R
+
+BATFET_CC_LO OP_STAT
+
+X
+
+NA
+
+0: not in CC Loop NA
+1: in CC Loop
+
+5
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+4
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+3
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+2
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+1
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+0
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 30
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 30H STAT1(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+6
+
+R
+
+CHG_STAT
+
+5
+
+R
+
+0
+
+NA
+
+NA
+
+00: Not charging 01: Pre
+
+charge
+
+0
+
+NA
+
+NA
+
+10: CC Charge 11: Charge
+
+done
+
+4
+
+R
+
+DPM_STAT
+
+0
+
+NA
+
+NA
+
+0: No DPM 1: In DPM
+
+3
+
+R
+
+PG_STAT
+
+0
+
+NA
+
+NA
+
+0: Power fail 1: Power good
+
+2
+
+R
+
+THERMAL_STAT
+
+0
+
+NA
+
+NA
+
+0: No thermal regulation 1: In thermal regulation
+
+1
+
+R
+
+DIRECT_MODE_ STAT
+
+0
+
+NA
+
+NA
+
+0: not in direct mode 1: in direct mode
+
+0
+
+R
+
+Q1&Q2_STAT
+
+0
+
+NA
+
+NA
+
+0: OFF 1: ON
+
+Notes
+
+REG 31H STAT2(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+R
+
+WD_STAT
+
+0: Normal
+
+0
+
+NA
+
+NA
+
+1: Watchdog timer out
+
+6
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+5
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+4
+
+R
+
+REV
+
+X
+
+NA
+
+NA
+
+0: Vbat higher than system
+
+3
+
+R
+
+BAT_LOW_COM M_STAT
+
+0
+
+NA
+
+pre voltage(3.2V-3.5V) NA
+1: Vbat lower than system
+
+pre voltage(3.2V-3.5V)
+
+2
+
+R
+
+X
+
+NA
+
+NA
+
+000:Cold ; 001:Cool
+
+1
+
+R
+
+NTC_STAT
+
+0
+
+R
+
+X
+
+NA
+
+NA
+
+010:Normal; 011:Warm
+
+100:Hot; 101:PCB OTP
+
+X
+
+NA
+
+NA
+
+111:NTC Disable
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 31
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 32H STAT3(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+R
+
+VINOVP/UVLO
+
+6
+
+R
+
+TSD
+
+5
+
+R
+
+SAFETY_TIMER
+
+_OUT
+
+4
+
+R
+
+UCP_STAT
+
+3
+
+R
+
+TOPOFF_ACTIV
+
+E
+
+2
+
+R
+
+REV
+
+1
+
+R
+
+REV
+
+0
+
+R
+
+REV
+
+Default value @POR
+0
+0
+0
+0
+0
+X X X
+
+Reset by REG_RST
+NA NA
+NA NA NA NA NA NA
+
+Reset by WTD NA NA
+NA NA NA NA NA NA
+
+Description
+0: VIN is good 1: VIN is OVP/UVLO 0: IC not in thermal shutdown 1: IC in thermal shutdown 0:No Safety timer out 1:Safety timer out 0: IBAT > IUCP 1: IBAT< IUCP 0: Top off timer not counting 1: Top off timer counting
+
+Notes
+
+REG 40H INT0(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW1C
+
+CHARGING STATUS INT
+
+0: not trigger
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+6 RW1C EOC INT
+
+0: not trigger
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+5 RW1C DPM_INT
+
+0: not trigger
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+4 RW1C PG_INT
+
+0: not trigger
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+3
+
+RW1C
+
+THERMAL_STAT _INT
+
+0
+
+NA
+
+0: not trigger NA
+1: triggered
+
+0: not trigger
+
+2 RW1C DRC_STAT_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+1 RW1C VINDPM INT
+
+0: not trigger
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+0
+
+RW1C
+
+TOP_OFF_TIME R_INT
+
+0
+
+NA
+
+0: not trigger NA
+1: triggered
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 32
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 41H INT1(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+0: not trigger
+
+7 RW1C VIN_FAULT INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+6
+
+RW1C
+
+THERMAL_SD INT
+
+0
+
+NA
+
+0: not trigger NA
+1: triggered
+
+0: not trigger
+
+5 RW1C BAT_FAULT_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+4
+
+RW1C
+
+SAFETY TIMER OUT INT
+
+0
+
+NA
+
+0: not trigger
+NA 1: triggered
+
+0: not trigger
+
+3 RW1C NTC FAULT INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+2
+
+RW1C
+
+DRC_Iin_Ibat_Cu rrent limit_INT
+
+0
+
+NA
+
+0: not trigger
+NA 1: triggered
+
+0: not trigger
+
+1 RW1C DRC_UC_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+0: not trigger
+
+0 RW1C DRC_RCP_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+REG 42H INT2(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7 RW1C REV
+
+X
+
+NA
+
+NA
+
+6 RW1C REV
+
+X
+
+NA
+
+NA
+
+5 RW1C REV
+
+X
+
+NA
+
+NA
+
+4 RW1C REV
+
+X
+
+NA
+
+NA
+
+3 RW1C REV
+
+X
+
+NA
+
+NA
+
+2
+
+RW1C
+
+BAT_SYS_PRE_I NT
+
+0
+
+NA
+
+0: not trigger NA
+1: triggered
+
+1
+
+RW1C
+
+NTC_STAT_CHA NGE_INT
+
+0
+
+NA
+
+0: not trigger NA
+1: triggered
+
+0: not trigger
+
+0 RW1C WD_FAULT_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+SC7061 DATASHEET
+Notes
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 33
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 43H INT3(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+0: not trigger
+
+7 RW1C Q1&Q2_ON_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+0: not trigger
+
+6 RW1C Q1&Q2_OFF_INT
+
+0
+
+NA
+
+NA
+
+1: triggered
+
+5 RW1C REV
+
+X
+
+NA
+
+NA
+
+4 RW1C REV
+
+X
+
+NA
+
+NA
+
+3 RW1C REV
+
+X
+
+NA
+
+NA
+
+2 RW1C REV
+
+X
+
+NA
+
+NA
+
+1 RW1C REV
+
+X
+
+NA
+
+NA
+
+0 RW1C REV
+
+X
+
+NA
+
+NA
+
+REG 44H INT4(BACK TO MAP)
+
+Bit Mode Bit Name
+7 RW1C MIN_UCP INT
+6 RW1C REV 5 RW1C REV 4 RW1C REV 3 RW1C REV 2 RW1C REV 1 RW1C REV 0 RW1C REV
+
+Default value @POR
+0
+X X X X X X X
+
+Reset by REG_RST
+NA
+NA NA NA NA NA NA NA
+
+Reset by WTD
+NA
+NA NA NA NA NA NA NA
+
+Description
+0: not trigger 1: triggered
+
+SC7061 DATASHEET
+Notes
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 34
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 50H MASK0(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW
+
+CHARGING STATUS INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+6
+
+RW EOC INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+5
+
+RW DPM_INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+4
+
+RW PG_INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse
+N 1: mask
+
+3
+
+RW
+
+THERMAL_STAT _INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+2
+
+RW
+
+DRC_STAT_INT_ M
+
+1
+
+Y
+
+0: not mask for INT pulse
+N 1: mask
+
+1
+
+RW VINDPM INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+0
+
+RW
+
+TOP_OFF_TIME R_INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 35
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 51H MASK1(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW
+
+VIN_FAULT INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+6
+
+RW
+
+THERMAL_SD INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+5
+
+RW
+
+BAT_FAULT_INT _M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+4
+
+RW
+
+SAFETY TIMER OUT INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse
+N 1: mask
+
+3
+
+RW
+
+NTC_FAULT INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+2
+
+RW
+
+DRC_Iin_Ibat_Cu rrent limit_INT_M
+
+1
+
+Y
+
+0: not mask for INT pulse
+N 1: mask
+
+1
+
+RW
+
+DRC_UCP_INT_ M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+0
+
+RW
+
+DRC_RCP_INT_ M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+Notes
+
+REG 52H MASK2(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW REV
+
+X
+
+NA
+
+NA
+
+6
+
+RW REV
+
+X
+
+NA
+
+NA
+
+5
+
+RW REV
+
+X
+
+NA
+
+NA
+
+4
+
+RW REV
+
+X
+
+NA
+
+NA
+
+3
+
+RW REV
+
+X
+
+NA
+
+NA
+
+2
+
+RW
+
+BAT_SYS_PRE_I NT_M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+1
+
+RW
+
+NTC_STAT_CHA NGE_INT_M
+
+0
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+0
+
+RW
+
+WD_FAULT_INT _M
+
+0
+
+Y
+
+0: not mask for INT pulse
+N 1: mask
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 36
+
+SOUTHCHIP SEMICONDUCTOR
+
+SC7061 DATASHEET
+
+REG 53H MASK3(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW
+
+Q1&Q2_ON_INT _M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+6
+
+RW
+
+Q1&Q2_OFF_INT _M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+5
+
+RW REV
+
+X
+
+NA
+
+NA
+
+4
+
+RW REV
+
+X
+
+NA
+
+NA
+
+3
+
+RW REV
+
+X
+
+NA
+
+NA
+
+2
+
+RW REV
+
+X
+
+NA
+
+NA
+
+1
+
+RW REV
+
+X
+
+NA
+
+NA
+
+0
+
+RW REV
+
+X
+
+NA
+
+NA
+
+Notes
+
+REG 54H MASK4(BACK TO MAP)
+
+Bit Mode Bit Name
+
+Default value @POR
+
+Reset by REG_RST
+
+Reset by WTD
+
+Description
+
+7
+
+RW MIN_UCP_INT_M
+
+1
+
+Y
+
+0: not mask for INT pulse N
+1: mask
+
+6
+
+RW REV
+
+X
+
+NA
+
+NA
+
+5
+
+RW REV
+
+X
+
+NA
+
+NA
+
+4
+
+RW REV
+
+X
+
+NA
+
+NA
+
+3
+
+RW REV
+
+X
+
+NA
+
+NA
+
+2
+
+RW REV
+
+X
+
+NA
+
+NA
+
+1
+
+RW REV
+
+X
+
+NA
+
+NA
+
+0
+
+RW REV
+
+X
+
+NA
+
+NA
+
+Notes
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 37
+
+SOUTHCHIP SEMICONDUCTOR
+
+REG 5AH WD RESET(BACK TO MAP)
+
+Bit Mode Bit Name
+
+7
+
+RW REV
+
+6
+
+RW REV
+
+5
+
+RW REV
+
+4
+
+RW REV
+
+3
+
+RW REV
+
+2
+
+RW REV
+
+1
+
+RW REV
+
+0 RW1C WD_RESET
+
+Default value @POR
+X X X X X X X
+0
+
+Reset by REG_RST
+NA NA NA NA NA NA NA
+Y
+
+Reset by WTD
+NA NA NA NA NA NA NA
+N
+
+Description
+0: Normal 1: Reset
+
+SC7061 DATASHEET
+Notes
+Default: Normal(0)
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 38
+
+SOUTHCHIP SEMICONDUCTOR 12 MECHANAICAL DATA
+MECHANICAL DATA
+WLCSP-9 (1.635mm X 1.635mm)
+
+SC7061 DATASHEET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 39
+
+SOUTHCHIP SEMICONDUCTOR RECOMMENDED FOOTPRINT
+
+SC7061 DATASHEET
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 40
+
+SOUTHCHIP SEMICONDUCTOR
+Important Notice and Disclaimer
+
+SC7061 DATASHEET
+
+Southchip Semiconductor Technology (Shanghai) Co., Ltd. and its subsidiaries ("SOUTHCHIP") provides technical and reliability data (including datasheets), design resources (including reference designs, software), application or other design advice and other resources ("Resources") "AS IS" AND WITH ALL FAULTS.
+The Resources are intended for skilled developers designing with SOUTHCHIP's products. SOUTHCHIP may provide but DISCLAIMS WARRANTY FOR SOUTHCHIP's technical support or design services for the customers. Customers are solely responsible for (1) selecting and using the appropriate SOUTHCHIP's products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable standards, and any other safety, security, or other requirements. SOUTHCHIP DISCLAIMS RESPONSIBILITY FOR any claims, damages, costs, losses, liabilities arising out of Customers' use of the Resources.
+SOUTHCHIP's sample products are provided "AS IS" and only for purposes of designing, validating and testing. SOUTHCHIP reserves the right to make changes, corrections, enhancements, modifications and improvements to SOUTHCHIP's products and/or to the Resources at any time without notice. Customers shall, prior to, mass producing, using or distributing any products of their own that incorporate SOUTHCHIP's products, obtain the latest relevant information on SOUTHCHIP's products and thoroughly test such products for purposes of mass production, quality and safety. Use of SOUTHCHIP's products without a safety design is fully at the risk of Customers, subject only to applicable laws and regulations governing limitations on product liability.
+
+Copyright © 2023, Southchip Semiconductor Technology (Shanghai) Co., Ltd. 41
+
+
